@@ -1,4 +1,4 @@
-/* PitchTap support and privacy pages. No external fonts, scripts or trackers. */
+/* PitchTap site. No external fonts, scripts or trackers. */
 :root {
   --paper: #ffffff;
   --ink: #121624;
@@ -7,6 +7,8 @@
   --blue: #0B3A8A;
   --red: #E31C3D;
   --card: #f2f5fb;
+  --btn: #0B3A8A;
+  --btn-ink: #ffffff;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
   box-sizing: border-box;
@@ -21,6 +23,8 @@
     --blue: #7fa6ff;
     --red: #ff4d67;
     --card: #0a1d4a;
+    --btn: #7fa6ff;
+    --btn-ink: #051437;
     color-scheme: dark;
   }
 }
@@ -35,8 +39,20 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 8px;
+  transform: translateY(-200%);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  z-index: 10;
+}
+.skip:focus { transform: none; }
 main {
-  max-width: 40rem;
+  max-width: 44rem;
   margin: 0 auto;
   padding-block: 2.5rem 4rem;
   display: grid;
@@ -71,11 +87,21 @@ h1 {
   text-wrap: balance;
 }
 .meta { color: var(--muted); margin: 0.4rem 0 0; font-size: 0.94rem; }
+.lede {
+  font-size: 1.15rem;
+  margin: 0.75rem 0 0;
+  text-wrap: pretty;
+}
 h2 {
   font-size: 1.15rem;
   font-weight: 700;
   margin: 0 0 0.5rem;
   text-wrap: balance;
+}
+h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
 }
 section > p, section > ul, section > ol { margin: 0 0 0.75rem; }
 section > :last-child { margin-bottom: 0; }
@@ -129,3 +155,105 @@ footer {
 }
 footer p { margin: 0 0 0.35rem; }
 footer p:last-child { margin-bottom: 0; }
+
+/* Marketing additions */
+.hero-shot {
+  display: block;
+  width: min(18rem, 100%);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+.feature-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 560px) {
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+}
+.feature-grid article {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+}
+.feature-grid h2 { margin-bottom: 0.35rem; font-size: 1.05rem; }
+.feature-grid p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+@media (min-width: 560px) {
+  .shots { grid-template-columns: repeat(4, 1fr); }
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.store {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 560px) {
+  .store { grid-template-columns: 1fr 1fr; }
+}
+.store-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+.store-card h2 { margin: 0; }
+.store-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.btn {
+  display: inline-block;
+  background: var(--btn);
+  color: var(--btn-ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.05rem;
+  border-radius: 10px;
+}
+.btn:hover { text-decoration: underline; color: var(--btn-ink); }
+.btn-soon {
+  display: inline-block;
+  border: 2px solid var(--rule);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 10px;
+}
+.feature-row {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+.feature-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.feature-row img {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+@media (min-width: 640px) {
+  .feature-row.with-shot {
+    grid-template-columns: 1fr 12.5rem;
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .feature-row.with-shot img { max-width: none; margin: 0; }
+}
+.checklist { background: var(--card); border-radius: 12px; padding: 1.1rem 1.25rem; }
+
+.more { margin-top: 0.85rem; }

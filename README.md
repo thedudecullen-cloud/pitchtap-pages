@@ -1,15 +1,13 @@
-# PitchTap support and privacy pages
+# PitchTap website
 
-Public GitHub Pages site for PitchTap (Android and iOS), made by Geordie Cullen / CullenMedia.
+Public site for [PitchTap](https://thedudecullen-cloud.github.io/pitchtap-pages/), a practice app for singers by Geordie Cullen, trading as CullenMedia.
 
-This repository holds only these static pages. It is not the PitchTap app source.
-
-## Pages
+Published with GitHub Pages from this repository.
 
 - Home: `/`
-- Privacy policy: `/privacy/`
+- Features: `/features/`
+- Score issues: `/scores/`
 - Support: `/support/`
+- Privacy policy: `/privacy/`
 
-Plain static HTML and CSS. No trackers, analytics, or external scripts or fonts.
-
-Privacy policy effective 5 December 2026. Contact: geordie.cullen@gmail.com
+The site is plain HTML and CSS. There are no external fonts, scripts or trackers. Links are relative, so a custom domain can be added later.
