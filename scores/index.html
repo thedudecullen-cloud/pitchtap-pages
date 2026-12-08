@@ -28,6 +28,12 @@
     <p>If a chart doesn’t come out right, email me the score. Please only send music you are allowed to share. Files are used only to improve the reader, and are deleted afterwards. See the <a href="../privacy/">privacy policy</a>.</p>
   </section>
 
+  <section class="short" id="report-details" hidden aria-live="polite">
+    <h2>Details from the app</h2>
+    <p>These came from PitchTap and will be added to your email.</p>
+    <dl id="report-list"></dl>
+  </section>
+
   <section class="checklist">
     <h2>What to include</h2>
     <p>The email link below opens a message to <a href="mailto:geordie.cullen@gmail.com">geordie.cullen@gmail.com</a> with the subject “PitchTap score report” and a short template. Please fill it in, and remember to attach the PDF yourself — a mailto link cannot attach a file for you.</p>
@@ -39,7 +45,7 @@
       <li>Your device, and the PitchTap version (shown in Settings).</li>
     </ul>
     <div class="actions">
-      <a class="btn" href="mailto:geordie.cullen@gmail.com?subject=PitchTap%20score%20report&amp;body=Song%20title%3A%0A%0APlease%20attach%20the%20PDF%20of%20the%20score%20to%20this%20email.%20This%20link%20cannot%20attach%20the%20file%20for%20you.%0A%0AWhich%20page%20and%20bar%20reads%20wrongly%3A%0A%0AWhat%20you%20expected%20to%20hear%3A%0A%0AWhat%20you%20actually%20heard%3A%0A%0ADevice%20(for%20example%20iPhone%2015%2C%20iOS%2019%20or%20Pixel%208%2C%20Android%2015)%3A%0A%0APitchTap%20version%20(shown%20in%20Settings)%3A">Email a score report</a>
+      <a class="btn" id="report-link" href="mailto:geordie.cullen@gmail.com?subject=PitchTap%20score%20report&amp;body=Song%20title%3A%0A%0APlease%20attach%20the%20PDF%20of%20the%20score%20to%20this%20email.%20This%20link%20cannot%20attach%20the%20file%20for%20you.%0A%0AWhich%20page%20and%20bar%20reads%20wrongly%3A%0A%0AWhat%20you%20expected%20to%20hear%3A%0A%0AWhat%20you%20actually%20heard%3A%0A%0ADevice%20(for%20example%20iPhone%2015%2C%20iOS%2019%20or%20Pixel%208%2C%20Android%2015)%3A%0A%0APitchTap%20version%20(shown%20in%20Settings)%3A">Email a score report</a>
     </div>
   </section>
 
@@ -48,5 +54,40 @@
     <p>Contact: <a href="mailto:geordie.cullen@gmail.com">geordie.cullen@gmail.com</a></p>
   </footer>
 </main>
+<script>
+(function () {
+  var link = document.getElementById('report-link');
+  var box = document.getElementById('report-details');
+  var list = document.getElementById('report-list');
+  if (!link || !box || !list) return;
+  var q;
+  try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+  function get(k) { var v = q.get(k); return v ? v.replace(/\s+/g, ' ').trim().slice(0, 200) : ''; }
+  var song = get('song'), page = get('page'), ver = get('v'), platform = get('platform'), device = get('device');
+  var names = { ios: 'iOS', android: 'Android', web: 'Web' };
+  var platformLabel = names[platform.toLowerCase()] || platform;
+  var rows = [['Song', song], ['Page', page], ['PitchTap version', ver], ['Platform', platformLabel], ['Device', device]]
+    .filter(function (r) { return r[1]; });
+  if (!rows.length) return;
+  rows.forEach(function (r) {
+    var d = document.createElement('div');
+    var dt = document.createElement('dt'); dt.textContent = r[0];
+    var dd = document.createElement('dd'); dd.textContent = r[1];
+    d.appendChild(dt); d.appendChild(dd); list.appendChild(d);
+  });
+  box.hidden = false;
+  var deviceLine = [device, platformLabel && platform.toLowerCase() !== 'web' && device.toLowerCase().indexOf(platformLabel.toLowerCase()) < 0 ? '(' + platformLabel + ')' : ''].filter(Boolean).join(' ');
+  var subject = 'PitchTap score report' + (song ? ': ' + song : '');
+  var body = 'Song title: ' + song + '\n' +
+    (page ? 'Page: ' + page + '\n' : '') +
+    '\nPlease attach the PDF of the score to this email. This link cannot attach the file for you.\n' +
+    '\nWhich page and bar reads wrongly:\n' +
+    '\nWhat you expected to hear:\n' +
+    '\nWhat you actually heard:\n' +
+    '\nDevice (for example iPhone 15, iOS 19 or Pixel 8, Android 15): ' + deviceLine + '\n' +
+    '\nPitchTap version (shown in Settings): ' + ver;
+  link.href = 'mailto:geordie.cullen@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+})();
+</script>
 </body>
 </html>
