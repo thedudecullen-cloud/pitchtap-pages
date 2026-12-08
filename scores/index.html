@@ -32,6 +32,9 @@
     <h2>Details from the app</h2>
     <p>These came from PitchTap and will be added to your email.</p>
     <dl id="report-list"></dl>
+    <button type="button" class="copy-details" id="copy-details">Copy details</button>
+    <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+    <p class="attach-note">Don&rsquo;t forget to attach the music (PDF) to your email &mdash; the link can&rsquo;t attach it for you.</p>
   </section>
 
   <section class="checklist">
@@ -47,6 +50,7 @@
     <div class="actions">
       <a class="btn" id="report-link" href="mailto:geordie.cullen@gmail.com?subject=PitchTap%20score%20report&amp;body=Song%20title%3A%0A%0APlease%20attach%20the%20PDF%20of%20the%20score%20to%20this%20email.%20This%20link%20cannot%20attach%20the%20file%20for%20you.%0A%0AWhich%20page%20and%20bar%20reads%20wrongly%3A%0A%0AWhat%20you%20expected%20to%20hear%3A%0A%0AWhat%20you%20actually%20heard%3A%0A%0ADevice%20(for%20example%20iPhone%2015%2C%20iOS%2019%20or%20Pixel%208%2C%20Android%2015)%3A%0A%0APitchTap%20version%20(shown%20in%20Settings)%3A">Email a score report</a>
     </div>
+    <p class="attach-note">Don&rsquo;t forget to attach the music (PDF) to your email &mdash; the link can&rsquo;t attach it for you.</p>
   </section>
 
   <footer>
@@ -76,6 +80,45 @@
     d.appendChild(dt); d.appendChild(dd); list.appendChild(d);
   });
   box.hidden = false;
+  // Copy details button (only visible because it lives inside the details box).
+  var copyBtn = document.getElementById('copy-details');
+  var copyStatus = document.getElementById('copy-status');
+  if (copyBtn) {
+    var text = rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
+    var timer;
+    function fallback(t) {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, t.length);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done(ok) {
+      copyBtn.textContent = ok ? 'Copied!' : 'Couldn\u2019t copy';
+      if (copyStatus) copyStatus.textContent = ok ? 'Details copied to the clipboard.' : 'Couldn\u2019t copy. Please select the details above and copy them.';
+      clearTimeout(timer);
+      timer = setTimeout(function () { copyBtn.textContent = 'Copy details'; if (copyStatus) copyStatus.textContent = ''; }, 2000);
+    }
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+      } else {
+        done(fallback(text));
+      }
+    });
+  }
   var deviceLine = [device, platformLabel && platform.toLowerCase() !== 'web' && device.toLowerCase().indexOf(platformLabel.toLowerCase()) < 0 ? '(' + platformLabel + ')' : ''].filter(Boolean).join(' ');
   var subject = 'PitchTap score report' + (song ? ': ' + song : '');
   var body = 'Song title: ' + song + '\n' +

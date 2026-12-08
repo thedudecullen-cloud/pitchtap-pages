@@ -257,3 +257,38 @@ footer p:last-child { margin-bottom: 0; }
 .checklist { background: var(--card); border-radius: 12px; padding: 1.1rem 1.25rem; }
 
 .more { margin-top: 0.85rem; }
+
+/* Scores page: attach-the-PDF reminder and copy-details button */
+[hidden] { display: none !important; }
+.attach-note {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--blue);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+section.short .attach-note { background: var(--paper); margin: 1rem 0 0; }
+.checklist .actions + .attach-note { margin: 1rem 0 0; }
+.copy-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  background: var(--btn);
+  color: var(--btn-ink);
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.05rem;
+  cursor: pointer;
+}
+.copy-details:hover { text-decoration: underline; }
+.copy-details:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
