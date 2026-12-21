@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PitchTap Privacy Policy</title>
-  <meta name="description" content="Privacy policy for PitchTap on Android and iOS. Your charts stay on your device. The only network activity is an update check with Capgo. Score reports you email are used only to improve the reader, then deleted.">
+  <meta name="description" content="Privacy policy for PitchTap on Android and iOS. Your charts stay on your device. The only network activity is a daily check for a newer note reader, which sends nothing about you. Score reports you email are used only to improve the reader, then deleted.">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
   </nav>
   <header>
     <h1>PitchTap Privacy Policy</h1>
-    <p class="meta">Effective 7 December 2026 &middot; PitchTap for Android and iOS, by CullenMedia</p>
+    <p class="meta">Effective with PitchTap 3.0 &middot; PitchTap for Android and iOS, by CullenMedia</p>
   </header>
 
   <section class="short">
@@ -28,7 +28,7 @@
     <ul>
       <li>Your sheet music, learning tracks and settings stay on your device. We never receive them unless you choose to email a score report to us, as described below.</li>
       <li>There are no accounts, no ads, no analytics and no tracking.</li>
-      <li>When the app opens, it checks for an update with Capgo, our update service. That check sends a few technical details about the app and device, listed below, and nothing about you or your music.</li>
+      <li>Once a day the app checks pitchtap.app for a newer version of its note reader. The check sends nothing about you, your device or your music.</li>
     </ul>
   </section>
 
@@ -45,35 +45,12 @@
   </section>
 
   <section>
-    <h2>The update check</h2>
-    <p>PitchTap uses <a href="https://capgo.app">Capgo</a> to deliver fixes and improvements to the app's interface between store releases. Updates contain only interface files (HTML, CSS and JavaScript). No native code is downloaded. When the app opens, it asks Capgo whether a newer version is available and downloads it if there is one. Each check sends:</p>
-    <dl>
-      <div>
-        <dt>A random device ID</dt>
-        <dd>Created by the app when it is installed. It is not your name, phone number or advertising ID, it is not linked to any account, and it is not used to track you across other apps or websites.</dd>
-      </div>
-      <div>
-        <dt>App identifier and versions</dt>
-        <dd>The app's identifier (<code>au.com.cullenmedia.pitchtap</code>), the app's version, the version of its installed update, and the version of the update component.</dd>
-      </div>
-      <div>
-        <dt>Device type</dt>
-        <dd>Android or iOS, and the operating system version.</dd>
-      </div>
-      <div>
-        <dt>Build details</dt>
-        <dd>Whether this is a store release or a test build, whether it runs on an emulator, and where it was installed from (for example Google Play).</dd>
-      </div>
-      <div>
-        <dt>Update status</dt>
-        <dd>Whether an update was downloaded, installed or failed, so we can see whether an update installed correctly.</dd>
-      </div>
-      <div>
-        <dt>Country and network address</dt>
-        <dd>Your network (IP) address reaches Capgo as part of any internet connection. Capgo uses it to deliver the update, to prevent abuse, and to work out a country.</dd>
-      </div>
-    </dl>
-    <p>We use this only to deliver updates and to see whether an update installed correctly. Capgo processes it for us under its own <a href="https://capgo.app/privacy/">privacy policy</a>. If your device is offline, the check doesn't happen and the app works as usual.</p>
+    <h2>The reader update check</h2>
+    <p>The part of PitchTap that reads the notes on a page can be improved between app updates. At most once a day, or when you tap <em>Check for a reader update</em> in Settings, the app downloads a small file from <code>pitchtap.app</code> to see whether a newer reader is available, and downloads the new reader if there is one. Everything else in the app changes only through App Store and Google Play updates.</p>
+    <p>The request carries no cookies, no device ID and no information about you or your charts. Like any internet connection, it reveals your network (IP) address to the site's host, GitHub Pages, which may keep it in its logs under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. We receive no information from these checks. If your device is offline, the check doesn't happen and the app works as usual with the reader it has.</p>
+    <p>New readers are signed by us, and the app checks the signature and tries the reader on a sample chart before using it.</p>
+    <h3>Versions before 3.0</h3>
+    <p>Earlier versions of PitchTap used <a href="https://capgo.app">Capgo</a> to deliver updates to the app's interface. Until you update to 3.0, those versions ask Capgo for updates when they open, sending a random device ID, the app's identifier and versions, the device type and operating system version, build details (store or test build, emulator, install source) and whether an update installed. Your network address reaches Capgo as part of the connection. Capgo processes this for us under its own <a href="https://capgo.app/privacy/">privacy policy</a>. Version 3.0 and later do not contact Capgo.</p>
   </section>
 
   <section>
@@ -88,8 +65,8 @@
       <li>We don't ask you to sign in or create an account.</li>
       <li>We don't show ads or use advertising IDs.</li>
       <li>We don't use analytics, crash-reporting or tracking tools in the app.</li>
-      <li>We don't sell or rent personal information, and we don't share it except the update-check data Capgo processes for us, as described above.</li>
-      <li>We don't access your contacts, location, camera, microphone or photos. The only permission PitchTap uses is internet access, for the update check.</li>
+      <li>We don't sell, rent or share personal information. (Versions before 3.0 send update-check data to Capgo, as described above.)</li>
+      <li>We don't access your contacts, location, camera, microphone or photos. The only permission PitchTap uses is internet access, for the reader update check.</li>
     </ul>
   </section>
 
@@ -100,17 +77,17 @@
 
   <section>
     <h2>Children</h2>
-    <p>PitchTap is a practice tool for singers and is not directed at children under 13. It does not ask for a name, email address or other details that identify a child, or anyone else. The only information that leaves the device is the technical update-check data described above, which is the same kind of information for every user.</p>
+    <p>PitchTap is a practice tool for singers and is not directed at children under 13. It does not ask for a name, email address or other details that identify a child, or anyone else. Nothing about the person using it leaves the device: the reader update check sends no information about them.</p>
   </section>
 
   <section>
     <h2>How long data is kept</h2>
-    <p>Content on your device is kept until you delete it or uninstall the app. Update records held by Capgo are kept under Capgo's retention practices (see its <a href="https://capgo.app/privacy/">privacy policy</a>). Score reports you email us are kept only until we have used them to improve the reader, then deleted. We do not keep any other data about you.</p>
+    <p>Content on your device is kept until you delete it or uninstall the app. We keep no records of reader update checks. For versions before 3.0, update records held by Capgo are kept under Capgo's retention practices (see its <a href="https://capgo.app/privacy/">privacy policy</a>). Score reports you email us are kept only until we have used them to improve the reader, then deleted. We do not keep any other data about you.</p>
   </section>
 
   <section>
     <h2>Your choices</h2>
-    <p>You can delete any chart or track in the app at any time, or uninstall the app to remove everything. Because we don't hold personal information about you from the app, there is nothing from the app for us to export or delete on request. If you have sent a score report and would like it deleted sooner, or you would like Capgo's records of your device's update checks removed, email <a href="mailto:geordie.cullen@gmail.com">geordie.cullen@gmail.com</a> and we will delete the report or ask Capgo to delete the update records.</p>
+    <p>You can delete any chart or track in the app at any time, or uninstall the app to remove everything. Because we don't hold personal information about you from the app, there is nothing from the app for us to export or delete on request. If you have sent a score report and would like it deleted sooner, or you would like Capgo's records of an earlier version's update checks removed, email <a href="mailto:geordie.cullen@gmail.com">geordie.cullen@gmail.com</a> and we will delete the report or ask Capgo to delete the update records.</p>
     <p>If you are in Australia, the EU or the UK you may also have rights under your local privacy law, including the right to complain to your local privacy regulator (in Australia, the Office of the Australian Information Commissioner).</p>
   </section>
 
